@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account and cloud storage quota.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "cloudStorageUsedBytes": { "type": "integer" },
+        "cloudStorageLimitBytes": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "darkThemeOverride": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "cloudStorageUsedBytes", "cloudStorageLimitBytes"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public author profile without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "postsCount": { "type": "integer" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName"]
+    },
+    "AiModelItem": {
+      "title": "AiModelItem",
+      "description": "Downloaded AI model stored in cloud storage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "size": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "source": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "downloadUrl": { "type": "string" },
+        "status": { "type": "string" },
+        "version": { "type": "string" },
+        "checksum": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "type", "size", "sizeBytes", "source", "status"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "AI web app project configuration, skills, and generated HTML.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "modelId": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string" },
+        "modelName": { "type": "string" },
+        "displayName": { "type": "string" },
+        "description": { "type": "string" },
+        "version": { "type": "string" },
+        "tags": { "type": "array" },
+        "modelType": { "type": "string" },
+        "visibility": { "type": "string" },
+        "apiEndpointFormat": { "type": "string" },
+        "rateLimit": { "type": "integer" },
+        "authRequired": { "type": "boolean" },
+        "maxTokens": { "type": "integer" },
+        "temperature": { "type": "number" },
+        "customParameters": { "type": "object" },
+        "skills": { "type": "array" },
+        "webAppUrl": { "type": "string" },
+        "htmlCode": { "type": "string" },
+        "webAppEntryPoint": { "type": "string" },
+        "webAppFiles": { "type": "array" },
+        "webAppVersion": { "type": "integer" },
+        "clonedFromAuthor": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "status"]
+    },
+    "HostedApp": {
+      "title": "HostedApp",
+      "description": "Live or paused hosted web application.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "modelName": { "type": "string" },
+        "modelType": { "type": "string" },
+        "url": { "type": "string" },
+        "htmlCode": { "type": "string" },
+        "webAppEntryPoint": { "type": "string" },
+        "webAppFiles": { "type": "array" },
+        "webAppVersion": { "type": "integer" },
+        "status": { "type": "string" },
+        "requestsToday": { "type": "integer" },
+        "totalRequests": { "type": "integer" },
+        "monetizeEnabled": { "type": "boolean" },
+        "pricePerRequest": { "type": "number" },
+        "subscriptionPrice": { "type": "number" },
+        "customDomain": { "type": "string" },
+        "feedPostId": { "type": "string" }
+      },
+      "required": ["projectId", "userId", "name", "url", "status"]
+    },
+    "ApiKey": {
+      "title": "ApiKey",
+      "description": "API key for accessing hosted AI models.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "name": { "type": "string" },
+        "keyMasked": { "type": "string" },
+        "fullKey": { "type": "string" },
+        "usageCount": { "type": "integer" },
+        "rateLimit": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "name", "keyMasked", "isActive"]
+    },
+    "FeedPost": {
+      "title": "FeedPost",
+      "description": "Public community feed post for a hosted AI web app.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "webAppId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array" },
+        "category": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "webAppUrl": { "type": "string" },
+        "htmlCode": { "type": "string" },
+        "webAppEntryPoint": { "type": "string" },
+        "webAppFiles": { "type": "array" },
+        "webAppVersion": { "type": "integer" },
+        "modelName": { "type": "string" },
+        "modelType": { "type": "string" },
+        "allowClone": { "type": "boolean" },
+        "allowUse": { "type": "boolean" },
+        "showApiKeySetup": { "type": "boolean" },
+        "license": { "type": "string" },
+        "viewCount": { "type": "integer" },
+        "cloneCount": { "type": "integer" },
+        "favoriteCount": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "isRemoved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "webAppId", "projectId", "title", "description", "isActive", "isRemoved"]
+    },
+    "ReportEntry": {
+      "title": "ReportEntry",
+      "description": "Moderation report for a community feed post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "reporterId", "reason", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account documents."
+    },
+    "/users/{userId}/favorites/{postId}": {
+      "schema": "object",
+      "description": "User's favorited feed posts."
+    },
+    "/users/{userId}/followers/{followerId}": {
+      "schema": "object",
+      "description": "Users following userId."
+    },
+    "/users/{userId}/following/{followedId}": {
+      "schema": "object",
+      "description": "Users that userId follows."
+    },
+    "/users/{userId}/blocked/{blockedUserId}": {
+      "schema": "object",
+      "description": "Users blocked by userId."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public author profiles without PII."
+    },
+    "/models/{modelId}": {
+      "schema": { "$ref": "#/entities/AiModelItem" },
+      "description": "Downloaded AI models scoped by userId."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "User AI projects scoped by userId."
+    },
+    "/hostedApps/{appId}": {
+      "schema": { "$ref": "#/entities/HostedApp" },
+      "description": "Hosted web applications scoped by userId."
+    },
+    "/apiKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/ApiKey" },
+      "description": "API keys scoped by userId."
+    },
+    "/feedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/FeedPost" },
+      "description": "Public community feed posts."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportEntry" },
+      "description": "User-submitted post reports."
+    }
+  }
+}

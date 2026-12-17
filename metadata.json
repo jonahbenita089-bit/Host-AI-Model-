@@ -1,0 +1,6 @@
+{
+  "name": "Host AI Model",
+  "description": "Browse, download, and host AI models as web applications with API access",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
